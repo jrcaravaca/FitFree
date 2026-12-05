@@ -17,21 +17,21 @@ ACTIVIDAD_CHOICES = [
 
 class PerfilUsuario(models.Model): 
     usuario = models.OneToOneField(User, on_delete=models.CASCADE, related_name='perfil')
-    fecha_nacimiento = models.DateField()
-    peso = models.DecimalField(max_digits=5, decimal_places=2) #DecimalField para guardar datos exactos. (Float mete redondeos)
-    altura = models.PositiveIntegerField() #en centimetros
-    sexo = models.CharField(max_length=1, choices=SEXO_CHOICES)
-    nivel_actividad = models.CharField(max_length=20, choices=ACTIVIDAD_CHOICES, default='MODERADO')
+    fecha_nacimiento = models.DateField(null=True, blank=True)
+    peso = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True) #DecimalField para guardar datos exactos. (Float mete redondeos)
+    altura = models.PositiveIntegerField(null=True, blank=True) #en centimetros
+    sexo = models.CharField(max_length=1, choices=SEXO_CHOICES,null=True, blank=True)
+    nivel_actividad = models.CharField(max_length=20, choices=ACTIVIDAD_CHOICES, default='MODERADO', null=True, blank=True)
 
     def __str__(self): 
         return f"Perfil de {self.usuario.username}"
 
 class ObjetivoUsuario(models.Model): 
     usuario = models.OneToOneField(User, on_delete=models.CASCADE, related_name='objetivo')
-    calorias = models.PositiveIntegerField()
-    proteinas = models.PositiveIntegerField() #en gramos
-    carbohidratos = models.PositiveIntegerField() # en gramos
-    grasas = models.PositiveIntegerField() #en gramos
+    calorias = models.PositiveIntegerField(null=True, blank=True)
+    proteinas = models.PositiveIntegerField(null=True, blank=True) #en gramos
+    carbohidratos = models.PositiveIntegerField(null=True, blank=True) # en gramos
+    grasas = models.PositiveIntegerField(null=True, blank=True) #en gramos
 
     def __str__(self): 
         return f"Objetivo de {self.usuario.username} ({self.calorias} kcal)"

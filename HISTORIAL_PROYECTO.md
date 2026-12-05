@@ -47,5 +47,9 @@
     **26/11/2026**
     - Configurado 'IsAuthenticatedOrReadOnly' en views de alimentos para proteger la escritura en el catálogo nutricional y añadido filtrado por parámetro '?search=' y ordenación alfábetica en el listado de alimentos
     - Creado proyecto frontend (React + TS + TailwindCSS), instalados 'axios', 'react-router-dom', 'lucide-react' y 'tailwindcss', además de integrar el plugin de Tailwind en la configuración de vite y comprobado que todo arranque y funcione
-
+    - Definidas interfaces TypeScript alineadas con los serializadores de Django
+    - Configurada instancia centralizada de Axios con inyeccion automáticate de `Bearer` token y renovación transparente ante respuestas `401` mediante `refresh_token`
+    **05/12/2026**
+    - Creado `autProvider` y el hook `useAuth` para gestionar el estado `isAuthenticated` y las operaciones de login, register y logout contra los endpoints de JWT de Django
+    
     

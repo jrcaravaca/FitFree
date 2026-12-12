@@ -21,7 +21,7 @@ export function AuthProvider({ children }: { children: ReactNode}) {
             username,
             password
         }); 
-        localStorage.setItem('acces_token', data.access); 
+        localStorage.setItem('access_token', data.access); 
         localStorage.setItem('refresh_token', data.refresh); 
         setIsAuthenticated(true);
     };

@@ -60,11 +60,14 @@ export function AlimentosPage() {
             setCalorias(''); 
             setProteinas(''); 
             setCarbohidratos(''); 
-            setGrasas(''): 
+            setGrasas('');
             setMostrarForm(false); 
             cargarAlimentos(busqueda); 
-        } catch {
-            setError('Error al guardar el alimento. Revisa los valores.'); 
+        } catch (err: any) {
+            const detalle = err.response?.data
+            ? JSON.stringify(err.response.data)
+            : err.message;
+            setError(`Detalle: ${detalle}`); 
         }
     };
 
@@ -189,7 +192,7 @@ export function AlimentosPage() {
             {/*Lista de alimentos*/}
             {loading ? (
                 <p className="text-slate-400 text-sm">Cargando alimentos...</p> 
-            ) : alimentos.lenth === 0 ? (
+            ) : alimentos.length === 0 ? (
                 <div className="p-8 rounded-xl bg-slate-900/50 border border-slate-800 text-center text-slate-400 text-sm">
                     No hay alimentos registrados todavía. Pulsa «Nuevo alimento» para añadir el primero.
                 </div>

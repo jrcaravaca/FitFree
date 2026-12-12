@@ -53,4 +53,7 @@
     - Creado `autProvider` y el hook `useAuth` para gestionar el estado `isAuthenticated` y las operaciones de login, register y logout contra los endpoints de JWT de Django
     - Frontend (`src/pages/AuthPage.tsx` y `src/App.tsx`):** Creado formulario dual de Login/Registro con manejo de errores y configurado enrutamiento protegido (`RutaPrivada`) con `react-router-dom`.
     - Correcciones de integracion Ajustada `baseURL` en `client.ts`, barras finales `/` en endpoints JWT y permitidos valores nulos (`null=True, blank=True`) en los campos biométricos iniciales de `PerfilUsuario` con su respectiva migración.
+    **10/12/2026**
+    - Creacion del componente layout
+    - Creacion de página de Alimentos
     

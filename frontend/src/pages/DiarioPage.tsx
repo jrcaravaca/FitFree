@@ -82,6 +82,16 @@ export function DiarioPage() {
         { calorias: 0, proteinas: 0, carbohidratos: 0, grasas: 0 }
     );
 
+    //Objetivo provisional hasta conectar PerfilPage con la API
+    const objetivo: Macros = {
+        calorias: 2200,
+        proteinas: 160,
+        carbohidratos: 220,
+        grasas: 70,
+    }
+    
+    const caloriasRestantes = Math.round(objetivo.calorias - totalesDia.calorias)
+
     const alimentosFiltrados = alimentos.filter((a) => 
         `${a.nombre} ${a.marca ?? ''}`.toLowerCase().includes(busquedaAlimento.toLowerCase())
     ); 
@@ -185,32 +195,64 @@ export function DiarioPage() {
                 </div>
             )}
 
-            {/* Resgumen macros del día */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="p-4 rounded-xl bg- zinc-900 border border-zinc-800">
-                    <p className="text-xs text-slate-400">Calorías</p>
-                    <p className="text-xl font-bold text-emeral-400 mt-1">+
-                        {Math.round(totalesDia.calorias)} <span className="text-xs font-normal">kcal</span>
+            {/* Resumen macros del día */}
+            <div className="p-4 rounded-xl bg-zinc-900 border border-zinc-800 space-y-4">
+                <div className="flex items-end justify-between">
+                    <div>
+                        <p className="text-xs text-zinc-400">Calorías del día</p>
+                        <p className="text-2xl font.bold text-white mt-0.5">
+                            <span className="text-orange-400">{Math.round(totalesDia.calorias)}</span>
+                            <span className="text-sm font-normal text-zinc-400"> / {objetivo.calorias} kcal</span>
+                        </p>
+                    </div>
+
+                    <div className="text-right">
+                        <p className="text-xs text-zinc-400">Restantes</p>
+                        <p 
+                            className={`text-lg font-bold ${caloriasRestantes >= 0 ? 'text-zinc-200' : 'text-red-400'}`}
+                        >
+                            {caloriasRestantes >= 0
+                              ? `${caloriasRestantes} kcal`
+                              : `+${Math.abs(caloriasRestantes)}`}
+                        </p>
+                    </div>
+                </div>
+
+                {/* Barra de progreso */}
+                <div className="w-full h-2 rounded-full bg-zinc-800 overflow-hidden">
+                    <div
+                        className={`h-full transition-all ${
+                            caloriasRestantes >= 0 ? 'bg-orange-500' : 'bg-red-500'
+                        }`}
+                        style={{
+                            width: `${Math.min(100, (totalesDia.calorias / objetivo.calorias) * 100)}%`
+                        }}
+                    />
+                </div>
+            {/* Macros: Consumido / Objetivo */}
+            <div className="grid grid-cols-3 gap-3 pt-2 border-t border-zinc-800/80 text-sm">
+                <div>
+                    <p className="text-xs text-zinc-400">Proteínas</p>
+                    <p className="font-semibold text-white mt-0.5">
+                        {totalesDia.proteinas.toFixed(0)}
+                        <span className="text-xs font-normal text-zinc-400">/ {objetivo.proteinas}</span>
                     </p>
                 </div>
-                <div className="p-4 rounded-xl bg- zinc-900 border border-zinc-800">
-                    <p className="text-xs text-slate-400">Proteínas</p>
-                    <p className="text-xl font-bold text-white mt-1">+
-                        {totalesDia.proteinas.toFixed(1)} <span className="text-xs font-normal text-slate-400">g</span>
+                <div>
+                    <p className="text-xs text-zinc-400">Carbohidratos</p>
+                    <p className="font-semibold text-white mt-0.5">
+                        {totalesDia.carbohidratos.toFixed(0)}
+                        <span className="text-xs font-normal text-zinc-400">/ {objetivo.carbohidratos}</span>
                     </p>
                 </div>
-                <div className="p-4 rounded-xl bg- zinc-900 border border-zinc-800">
-                    <p className="text-xs text-slate-400">Carbohidratos</p>
-                    <p className="text-xl font-bold text-white mt-1">+
-                        {totalesDia.carbohidratos.toFixed(1)} <span className="text-xs font-normal text-slate-400">g</span>
+                <div>
+                    <p className="text-xs text-zinc-400">Grasas</p>
+                    <p className="font-semibold text-white mt-0.5">
+                        {totalesDia.grasas.toFixed(0)}
+                        <span className="text-xs font-normal text-zinc-400">/ {objetivo.grasas}</span>
                     </p>
                 </div>
-                <div className="p-4 rounded-xl bg- zinc-900 border border-zinc-800">
-                    <p className="text-xs text-slate-400">Grasas</p>
-                    <p className="text-xl font-bold text-white mt-1">+
-                        {totalesDia.grasas.toFixed(1)} <span className="text-xs font-normal text-slate-400">g</span>
-                    </p>
-                </div>
+            </div>
             </div>
             {/* Bloques por comida */}
             {loading ? (

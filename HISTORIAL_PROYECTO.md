@@ -61,3 +61,5 @@
     - Creación de la página de diario
     - Ajustes de errores tipograficos que impedian el correcto funcionamiento
     - Conexión con la página.
+    - Actualizar paleta de colores, cambiado los tonos azules por zinc y los colores verdes por naranja.
+    - Editar Diario page para añadir barra de progreso y objetivos de prueba hasta que configuremos los del usuario. 

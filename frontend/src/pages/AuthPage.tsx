@@ -38,9 +38,9 @@ export function AuthPage() {
     };
 
     return(
-        <div className='min-h-screen bg-slate-950 text-white flex items-center justify-center p-4'>
-            <div className='w-full max-w-md bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-xl'>
-                <h1 className='text-2xl font-bold text-emerald-400'>FitFree</h1>
+        <div className='min-h-screen bg-zinc-950 text-white flex items-center justify-center p-4'>
+            <div className='w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-xl p-6 shadow-xl'>
+                <h1 className='text-2xl font-bold text-orange-400'>FitFree</h1>
                 <p className="text-slate-400 text-sm mt-1">
                     {isLogin ? 'Inicia sesión en tu diario nutricional' : 'Crea tu cuenta gratuita'}
                 </p>
@@ -59,7 +59,7 @@ export function AuthPage() {
                             required
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
-                            className='w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none'
+                            className='w-full px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-700 focus:border-orange-500 focus:outline-none'
                              />
                     </div>
 
@@ -70,7 +70,7 @@ export function AuthPage() {
                                 type="email"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
-                                className='w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none'
+                                className='w-full px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-700 focus:border-orange-500 focus:outline-none'
                                  />
                         </div>
                     )}
@@ -83,14 +83,14 @@ export function AuthPage() {
                             minLength={6}
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
-                            className='w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none'
+                            className='w-full px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-700 focus:border-orange-500 focus:outline-none'
                              />
                     </div>
 
                     <button
                         type='submit'
                         disabled={loading}
-                        className='w-full py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold transition disabled:opacity:50 cursor-pointer'
+                        className='w-full py-2.5 rounded-lg bg-orange-500 hover:bg-orange-400 text-zinc-950 font-semibold transition disabled:opacity:50 cursor-pointer'
                         >
                             {loading ? 'Cargando....' : isLogin ? 'Entrar' : 'Crear cuenta'}
                     </button>
@@ -102,7 +102,7 @@ export function AuthPage() {
                         setIsLogin(!isLogin);
                         setError('');
                     }}
-                    className='mt-4 w-full text-center text-sm text-slate-400 hover:text-emerald-400 cursor-pointer'
+                    className='mt-4 w-full text-center text-sm text-slate-400 hover:text-orange-400 cursor-pointer'
                     >
                         {isLogin ? '¿No tienes cuenta? Regístrate' : '¿Ya tienes una cuenta? Inicia sesión'}
                 </button>

@@ -153,11 +153,11 @@ export function DiarioPage() {
                     <p className="text-sm text-slate-400">Registra tus comidas y controla tus macros</p>
                 </div>
 
-                <div className="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-xl p-1.5 self-start">
+                <div className="flex items-center gap-2 bg-zinc-900 border border-zinc-800 rounded-xl p-1.5 self-start">
                     <button 
                         type="button"
                         onClick={() => setFecha(sumarDias(fecha, -1))}
-                        className="p-2 rounded-lg texlt-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
+                        className="p-2 rounded-lg texlt-slate-400 hover:text-white hover:bg-zinc-800 transition cursor-pointer"
                         title="Día anterior"
                     >
                         <ChevronLeft className="w-4 h-4" />
@@ -171,7 +171,7 @@ export function DiarioPage() {
                     <button 
                         type="button"
                         onClick={() => setFecha(sumarDias(fecha, 1))}
-                        className="p-2 rounded-lg texlt-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
+                        className="p-2 rounded-lg texlt-slate-400 hover:text-white hover:bg-zinc-800 transition cursor-pointer"
                         title="Día siguiente"
                     >
                         <ChevronRight className="w-4 h-4" />
@@ -187,25 +187,25 @@ export function DiarioPage() {
 
             {/* Resgumen macros del día */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="p-4 rounded-xl bg- slate-900 border border-slate-800">
+                <div className="p-4 rounded-xl bg- zinc-900 border border-zinc-800">
                     <p className="text-xs text-slate-400">Calorías</p>
                     <p className="text-xl font-bold text-emeral-400 mt-1">+
                         {Math.round(totalesDia.calorias)} <span className="text-xs font-normal">kcal</span>
                     </p>
                 </div>
-                <div className="p-4 rounded-xl bg- slate-900 border border-slate-800">
+                <div className="p-4 rounded-xl bg- zinc-900 border border-zinc-800">
                     <p className="text-xs text-slate-400">Proteínas</p>
                     <p className="text-xl font-bold text-white mt-1">+
                         {totalesDia.proteinas.toFixed(1)} <span className="text-xs font-normal text-slate-400">g</span>
                     </p>
                 </div>
-                <div className="p-4 rounded-xl bg- slate-900 border border-slate-800">
+                <div className="p-4 rounded-xl bg- zinc-900 border border-zinc-800">
                     <p className="text-xs text-slate-400">Carbohidratos</p>
                     <p className="text-xl font-bold text-white mt-1">+
                         {totalesDia.carbohidratos.toFixed(1)} <span className="text-xs font-normal text-slate-400">g</span>
                     </p>
                 </div>
-                <div className="p-4 rounded-xl bg- slate-900 border border-slate-800">
+                <div className="p-4 rounded-xl bg- zinc-900 border border-zinc-800">
                     <p className="text-xs text-slate-400">Grasas</p>
                     <p className="text-xl font-bold text-white mt-1">+
                         {totalesDia.grasas.toFixed(1)} <span className="text-xs font-normal text-slate-400">g</span>
@@ -225,9 +225,9 @@ export function DiarioPage() {
                         return(
                             <section
                                 key={key}
-                                className="rounded-xl bg-slate-900 border border-slate-800 overflow-hidden"
+                                className="rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden"
                             >
-                                <div className="px-4 py-3 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+                                <div className="px-4 py-3 bg-zinc-900/90 border-b border-zinc-800 flex items-center justify-between">
                                     <div>
                                         <h2 className="font-semibold text-white">{label}</h2>
                                         {items.length > 0 && (
@@ -241,7 +241,7 @@ export function DiarioPage() {
                                     <button
                                         type="button"
                                         onClick={() => abrirSelector(key)}
-                                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hoveer:bg-emerald-500/25 text-emerald-400
+                                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-500/15 hoveer:bg-orange-500/25 text-orange-400
                                                     text-xs font-semibold transition cursor-pointer"   
                                     >
                                         <Plus className="w-3.5 h-3.5" />
@@ -252,7 +252,7 @@ export function DiarioPage() {
                                 {comidaActiva === key && (
                                     <form
                                      onSubmit={(e) => handleAgregarItem(e, key)}
-                                     className="p-4 bg-slate-950/70 border-b border-slate-800 space-y-3"
+                                     className="p-4 bg-zinc-950/70 border-b border-zinc-800 space-y-3"
                                     >
                                         {alimentos.length === 0 ? (
                                             <p className="text-xs text-amber-400">
@@ -275,13 +275,13 @@ export function DiarioPage() {
                                                             );
                                                             if (primero) setAlimentoSeleccionadoId(primero.id);
                                                             }}
-                                                            className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:outline-none text-xs"
+                                                            className="w-full px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 focus:border-orange-500 focus:outline-none text-xs"
                                                         />
                                                         <select 
                                                             required
                                                             value={alimentoSeleccionadoId}
                                                             onChange={(e) => setAlimentoSeleccionadoId(Number(e.target.value))}
-                                                            className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm"
+                                                            className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 focus:border-orange-500 focus:outline-none text-sm"
                                                         >
                                                             {alimentosFiltrados.map((a) => (
                                                                 <option key={a.id} value={a.id}>
@@ -299,7 +299,7 @@ export function DiarioPage() {
                                                             required
                                                             value={gramos}
                                                             onChange={(e) => setGramos(e.target.value)}
-                                                            className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm"
+                                                            className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 focus:border-orange-500 focus:outline-none text-sm"
                                                         />
                                                     </div>
                                                 </div>
@@ -315,7 +315,7 @@ export function DiarioPage() {
                                                     <button
                                                         type="submit"
                                                         disabled={guardando}
-                                                        className="px-4 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition cursor-pointer"
+                                                        className="px-4 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-400 text-zinc-950 font-semibold text-xs transition cursor-pointer"
                                                     >
                                                         {guardando ? 'Guarldando...' : 'Guardar'}
                                                     </button>
@@ -328,7 +328,7 @@ export function DiarioPage() {
                                  {items.length === 0 ? (
                                     <p className="px-4 py-3 texlt-xs text-slate-500">Sin alimentos registrados.</p>
                                  ) : (
-                                    <ul className="divide-y divide-slate-800/70">
+                                    <ul className="divide-y divide-zinc-800/70">
                                         {items.map((item) => (
                                             <li
                                                 key={item.id}
@@ -353,7 +353,7 @@ export function DiarioPage() {
                                                     type="button"
                                                     onClick={() =>  handleEliminarItem(item.id)}
                                                     title="Eliminar"
-                                                    className="p-1.5 rounded-lg text-slate-500 hover:text-red-400 hover:bg-slate-800 transition cursor-pointer"
+                                                    className="p-1.5 rounded-lg text-slate-500 hover:text-red-400 hover:bg-zinc-800 transition cursor-pointer"
                                                 >
                                                     <Trash2 className="w-4 h-4" />
                                                 </button>

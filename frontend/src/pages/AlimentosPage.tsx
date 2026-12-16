@@ -81,7 +81,7 @@ export function AlimentosPage() {
 
                 <button
                     onClick={() => setMostrarForm(!mostrarForm)}
-                    className="flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition cursor-pointer"
+                    className="flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-orange-500 hover:bg-orange-400 text-zinc-950 font-semibold text-sm transition cursor-pointer"
                 >
                     <Plus className="w-4 h-4" />
                     <span>{mostrarForm ? 'Cancelar' : 'Nuevo Alimento'}</span>
@@ -97,9 +97,9 @@ export function AlimentosPage() {
             {mostrarForm && (
                 <form
                     onSubmit={handleCrear}
-                    className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-4"
+                    className="p-5 rounded-xl bg-zinc-900 border border-zinc-800 space-y-4"
                 >
-                    <h2 className="font-semibold text-emerald-400">Añadir alimento (por 100g)</h2>
+                    <h2 className="font-semibold text-orange-400">Añadir alimento (por 100g)</h2>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
@@ -110,7 +110,7 @@ export function AlimentosPage() {
                                 placeholder="Ej. Pechuga de pollo"
                                 value={nombre}
                                 onChange={(e) => setNombre(e.target.value)}
-                                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm"
+                                className="w-full px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-700 focus:border-orange-500 focus:outline-none text-sm"
                                  />
                         </div>
                     </div>
@@ -125,7 +125,7 @@ export function AlimentosPage() {
                                 required
                                 value={calorias}
                                 onChange={(e) => setCalorias(e.target.value)}
-                                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm" 
+                                className="w-full px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-700 focus:border-orange-500 focus:outline-none text-sm" 
                                 />
                         </div>
                         <div>
@@ -137,7 +137,7 @@ export function AlimentosPage() {
                                 required
                                 value={proteinas}
                                 onChange={(e) => setProteinas(e.target.value)}
-                                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm" 
+                                className="w-full px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-700 focus:border-orange-500 focus:outline-none text-sm" 
                                 />
                         </div>
                         <div>
@@ -149,7 +149,7 @@ export function AlimentosPage() {
                                 required
                                 value={carbohidratos}
                                 onChange={(e) => setCarbohidratos(e.target.value)}
-                                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm" 
+                                className="w-full px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-700 focus:border-orange-500 focus:outline-none text-sm" 
                                 />
                         </div>
                         <div>
@@ -161,7 +161,7 @@ export function AlimentosPage() {
                                 required
                                 value={grasas}
                                 onChange={(e) => setGrasas(e.target.value)}
-                                className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm" 
+                                className="w-full px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-700 focus:border-orange-500 focus:outline-none text-sm" 
                                 />
                         </div>
                     </div>
@@ -169,7 +169,7 @@ export function AlimentosPage() {
                     <div className="flex justify-end">
                         <button
                             type="submit"
-                            className="px-5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition cursor-pointer"
+                            className="px-5 py-2 rounded-lg bg-orange-500 hover:bg-orange-400 text-zinc-950 font-semibold text-sm transition cursor-pointer"
                             >
                                 Guardar alimento
                         </button>
@@ -185,7 +185,7 @@ export function AlimentosPage() {
                     placeholder="Buscar alimento por nombre o marca..."
                     value={busqueda}
                     onChange={(e) => setBusqueda(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 focus:border-emerald-500 focus:outline-none text-sm" 
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-orange-500 focus:outline-none text-sm" 
                     />
             </div>
 
@@ -193,7 +193,7 @@ export function AlimentosPage() {
             {loading ? (
                 <p className="text-slate-400 text-sm">Cargando alimentos...</p> 
             ) : alimentos.length === 0 ? (
-                <div className="p-8 rounded-xl bg-slate-900/50 border border-slate-800 text-center text-slate-400 text-sm">
+                <div className="p-8 rounded-xl bg-zinc-900/50 border border-zinc-800 text-center text-slate-400 text-sm">
                     No hay alimentos registrados todavía. Pulsa «Nuevo alimento» para añadir el primero.
                 </div>
             ) : (
@@ -201,7 +201,7 @@ export function AlimentosPage() {
                     {alimentos.map((item) => (
                         <div
                             key={item.id}
-                            className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2
+                            className="p-4 rounded-xl bg-zinc-900 border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2
                             ">
                                 <div>
                                     <h3 className="font-semibold text-white">
@@ -216,7 +216,7 @@ export function AlimentosPage() {
                                         <span className=" text-slate-200">{item.grasas}g</span>
                                     </p>
                                 </div>
-                                <div className=" text-sm font-bold text-emerald-400">
+                                <div className=" text-sm font-bold text-orange-400">
                                     {item.calorias} kcal
                                 </div>
                             </div>

@@ -56,4 +56,8 @@
     **10/12/2026**
     - Creacion del componente layout
     - Creacion de página de Alimentos
-    
+    - Conexion de páginas creadas con el backend y pruebas de funcionamiento + corrección de errores
+    **16/12/2026**
+    - Creación de la página de diario
+    - Ajustes de errores tipograficos que impedian el correcto funcionamiento
+    - Conexión con la página.

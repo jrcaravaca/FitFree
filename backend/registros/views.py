@@ -5,7 +5,7 @@ from .serializers import RegistroSerializer, AlimentoConsumidoSerializer
 
 class RegistroListCreateView(generics.ListCreateAPIView): 
     serializer_class = RegistroSerializer
-    permissions_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated]
     
     def get_queryset(self): 
         queryset = Registro.objects.filter(usuario=self.request.user).order_by('fecha', 'id')
@@ -14,14 +14,14 @@ class RegistroListCreateView(generics.ListCreateAPIView):
             queryset = queryset.filter(fecha=fecha)
         return queryset
 
-        def perform_create(self, serializer): 
-            # Cuando REACT envie los datos, Django inyectará el ususario del token JWT automáticamente
-            serializer.save(usuario=self.request.user)
+    def perform_create(self, serializer): 
+        # Cuando REACT envie los datos, Django inyectará el ususario del token JWT automáticamente
+        serializer.save(usuario=self.request.user)
 
 
 class RegistroDetailView(generics.RetrieveUpdateDestroyAPIView): 
     serializer_class = RegistroSerializer
-    permissions_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self): 
         return Registro.objects.filter(usuario=self.request.user)
@@ -29,7 +29,7 @@ class RegistroDetailView(generics.RetrieveUpdateDestroyAPIView):
 
 class AlimentoConsumidoCreateView(generics.ListCreateAPIView): 
     serializer_class = AlimentoConsumidoSerializer
-    permissions_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self): 
         return AlimentoConsumido.objects.filter(registro__usuario=self.request.user)
@@ -44,7 +44,7 @@ class AlimentoConsumidoCreateView(generics.ListCreateAPIView):
 
 class AlimentoConsumidoDetailView(generics.RetrieveUpdateDestroyAPIView): 
     serializer_class = AlimentoConsumidoSerializer
-    permissions_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self): 
         return AlimentoConsumido.objects.filter(registro__usuario=self.request.user)        

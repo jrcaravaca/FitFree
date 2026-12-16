@@ -12,11 +12,13 @@ class AlimentoConsumidoSerializer(serializers.ModelSerializer):
         model = AlimentoConsumido
         fields = [
             'id',
+            'registro',
             'alimento',
             'alimento_detalle',
             'nombre_alimento',
             'cantidad_gramos',
             'macros_calculados'
+            
         ]
 
     def get_macros_calculados(self, obj): 
